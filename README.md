@@ -83,10 +83,16 @@ To repeat a selection from a folder that has both files:
    `rmarkdown` packages.
 2. Open the folder's `README.Rmd`. Check that the path in the line starting
    `fn <-` matches the snapshot file in the folder.
-3. Run `rmarkdown::render("README.Rmd")` from that folder.
-4. The script writes its lists over the CSV files in the folder. Run `git diff`
-   to see whether anything changed. If it did, try again with the R and package
-   versions in the "Versioning" section of the output.
+3. Note the R and package versions in the "Versioning" section of the folder's
+   `README.md`. The next step overwrites that file.
+4. Run `rmarkdown::render("README.Rmd")` from that folder.
+5. The script writes its lists over the CSV files in the folder. Run
+   `git status --short .` to see the result. `M` marks a file that changed. `??`
+   marks a new file.
+6. If a CSV file changed, try again with the versions you noted. For a new CSV
+   file, look for the same list under another name. In card 101, the script writes
+   `allow_random1999memes_phase2.csv`, but the folder has
+   `allow_random1000memes_phase2.csv`.
 
 ## Report a mistake
 
